@@ -66,7 +66,8 @@ export function MymyKakao(p: SkinProps) {
     [sent, setSent] = useSkinState<string[]>(p, "mymyKktSent", []),
     [draft, setDraft] = useState(""),
     [query, setQuery] = useState(""),
-    [menu, setMenu] = useState(false);
+    [menu, setMenu] = useState(false),
+    [showReplyPicker, setShowReplyPicker] = useState(false);
   const list = grouped(p.items),
     messages = [
       ...p.items.filter((i) => i.title === p.thread),
@@ -153,17 +154,6 @@ export function MymyKakao(p: SkinProps) {
                 </div>
               );
             })}
-            {!p.creator &&
-              p.choices?.map((choice) => (
-                <div className="kzm kzmy first kz-choice" key={choice.target}>
-                  <button
-                    className="kzbub"
-                    onClick={() => p.onChoose?.(choice.target)}
-                  >
-                    {choice.label}
-                  </button>
-                </div>
-              ))}
             {!messages.length && !p.choices?.length && <Blank />}
           </div>
           <form
@@ -195,6 +185,10 @@ export function MymyKakao(p: SkinProps) {
               placeholder="输入消息"
               value={draft}
               maxLength={2000}
+              readOnly={!p.creator && !!p.choices?.length}
+              onClick={() => {
+                if (!p.creator && p.choices?.length) setShowReplyPicker(true);
+              }}
               onChange={(e) => setDraft(e.target.value)}
             />
             <Smile size={22} />
@@ -206,6 +200,22 @@ export function MymyKakao(p: SkinProps) {
               ↑
             </button>
           </form>
+          {showReplyPicker && !p.creator && !!p.choices?.length && (
+            <div className="kkt-reply-picker" role="group" aria-label="选择回复">
+              {p.choices.slice(0, 2).map((choice, index) => (
+                <button
+                  type="button"
+                  key={choice.target}
+                  onClick={() => {
+                    setShowReplyPicker(false);
+                    p.onChoose?.(choice.target);
+                  }}
+                >
+                  {index === 0 ? "回复一" : "回复二"}
+                </button>
+              ))}
+            </div>
+          )}
           {menu && (
             <div className="mymy-local-menu">
               <strong>{p.thread}</strong>
