@@ -105,6 +105,34 @@
   border-radius: 0;
   background: transparent;
 }
+.mymy-ui .kkt-reply-picker {
+  position: absolute;
+  right: 18px;
+  bottom: 62px;
+  z-index: 12;
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  background: rgba(245, 249, 253, 0.96);
+  box-shadow: 0 5px 22px rgba(35, 52, 70, 0.16);
+}
+.mymy-ui .kkt-reply-picker button {
+  min-width: 76px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 13px;
+  background: #fee500;
+  color: #222;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mymy-ui .kkt-reply-picker button:active {
+  transform: scale(0.97);
+}
 .mymy-ui .mymy-local-menu {
   position: absolute;
   inset: auto 15px 30px;
