@@ -3,7 +3,7 @@
   "id": "park-sunghoon-kkt-story",
   "title": "朴成训的早安",
   "description": "2026年12月10日早晨，与朴成训在 KakaoTalk 的聊天。",
-  "revision": 3,
+  "revision": 4,
   "phone": {
     "owner": "我",
     "date": "2026-12-10",
@@ -112,28 +112,48 @@
           "title": "朴成训",
           "body": "이염早起好辛苦哦ＴＴ",
           "time": "2026-12-10 06:40",
-          "senderId": "park-sunghoon"
+          "senderId": "park-sunghoon",
+          "hidden": true
         },
         {
           "id": "sunghoon-msg-002",
           "title": "朴成训",
           "body": "但是拜托坚持一下吧我会一直陪着你的",
-          "time": "2026-12-10 06:43",
-          "senderId": "park-sunghoon"
+          "time": "2026-12-10 06:42",
+          "senderId": "park-sunghoon",
+          "hidden": true
         },
         {
-          "id": "owner-msg-001",
+          "id": "owner-reply-1",
           "title": "朴成训",
-          "body": "也会陪我一起吃饭么",
-          "time": "2026-12-10 06:47",
-          "senderId": "owner"
+          "body": "有你在我会坚持下来的！",
+          "time": "2026-12-10 06:44",
+          "senderId": "owner",
+          "hidden": true
         },
         {
-          "id": "sunghoon-msg-003",
+          "id": "sunghoon-reply-1",
           "title": "朴成训",
-          "body": "随叫随到",
-          "time": "2026-12-10 06:50",
-          "senderId": "park-sunghoon"
+          "body": "如果能给你带来动力我就真的很满足了🍀",
+          "time": "2026-12-10 06:45",
+          "senderId": "park-sunghoon",
+          "hidden": true
+        },
+        {
+          "id": "owner-reply-2",
+          "title": "朴成训",
+          "body": "这样的话可以一起吃午饭么",
+          "time": "2026-12-10 06:44",
+          "senderId": "owner",
+          "hidden": true
+        },
+        {
+          "id": "sunghoon-reply-2",
+          "title": "朴成训",
+          "body": "是你邀请我的话，无论如何都会陪你的",
+          "time": "2026-12-10 06:45",
+          "senderId": "park-sunghoon",
+          "hidden": true
         }
       ]
     }
@@ -586,6 +606,309 @@
     ]
   },
   "variables": {},
-  "events": [],
-  "tests": []
+  "events": [
+    {
+      "id": "story-start",
+      "label": "开始早晨聊天",
+      "type": "start",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "delay-first-message"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "delay-first-message",
+      "label": "等待第一条消息",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "sunghoon-first-message"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0,
+      "delayMs": 1200
+    },
+    {
+      "id": "sunghoon-first-message",
+      "label": "朴成训发送第一条消息",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "sunghoon-msg-001",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "kakao",
+          "value": "朴成训：이염早起好辛苦哦ＴＴ"
+        }
+      ],
+      "next": [
+        "delay-second-message"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "delay-second-message",
+      "label": "稍后收到第二条消息",
+      "type": "delay",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "sunghoon-second-message"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0,
+      "delayMs": 1700
+    },
+    {
+      "id": "sunghoon-second-message",
+      "label": "朴成训发送第二条消息",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "sunghoon-msg-002",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "kakao",
+          "value": "朴成训：但是拜托坚持一下吧我会一直陪着你的"
+        }
+      ],
+      "next": [
+        "reply-choice"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "reply-choice",
+      "label": "选择你的回复",
+      "type": "choice",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [],
+      "next": [
+        "reply-encouragement",
+        "reply-lunch"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "reply-encouragement",
+      "label": "回复一：有你在我会坚持下来的！",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "owner-reply-1",
+          "value": true
+        }
+      ],
+      "next": [
+        "sunghoon-encouragement"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "sunghoon-encouragement",
+      "label": "朴成训回应鼓励",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "sunghoon-reply-1",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "kakao",
+          "value": "朴成训：如果能给你带来动力我就真的很满足了🍀"
+        }
+      ],
+      "next": [
+        "ending-encouragement"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "ending-encouragement",
+      "label": "鼓励分支结束",
+      "type": "ending",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "route",
+          "value": "鼓励回应"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "reply-lunch",
+      "label": "回复二：这样的话可以一起吃午饭么",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "owner-reply-2",
+          "value": true
+        }
+      ],
+      "next": [
+        "sunghoon-lunch"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "sunghoon-lunch",
+      "label": "朴成训答应午饭邀约",
+      "type": "action",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "unlock",
+          "key": "sunghoon-reply-2",
+          "value": true
+        },
+        {
+          "type": "notification",
+          "key": "kakao",
+          "value": "朴成训：是你邀请我的话，无论如何都会陪你的"
+        }
+      ],
+      "next": [
+        "ending-lunch"
+      ],
+      "once": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "ending-lunch",
+      "label": "午饭分支结束",
+      "type": "ending",
+      "event": "",
+      "target": "",
+      "conditions": [],
+      "logic": "and",
+      "actions": [
+        {
+          "type": "ending",
+          "key": "route",
+          "value": "午饭邀约"
+        }
+      ],
+      "next": [],
+      "once": true,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "tests": [
+    {
+      "name": "选择鼓励回复",
+      "steps": [
+        {
+          "advanceMs": 1200
+        },
+        {
+          "advanceMs": 1700
+        },
+        {
+          "choose": "reply-encouragement"
+        }
+      ],
+      "ending": "鼓励回应",
+      "expectUnlocked": [
+        "sunghoon-msg-001",
+        "sunghoon-msg-002",
+        "owner-reply-1",
+        "sunghoon-reply-1"
+      ]
+    },
+    {
+      "name": "选择午饭邀约",
+      "steps": [
+        {
+          "advanceMs": 1200
+        },
+        {
+          "advanceMs": 1700
+        },
+        {
+          "choose": "reply-lunch"
+        }
+      ],
+      "ending": "午饭邀约",
+      "expectUnlocked": [
+        "sunghoon-msg-001",
+        "sunghoon-msg-002",
+        "owner-reply-2",
+        "sunghoon-reply-2"
+      ]
+    }
+  ]
 }
