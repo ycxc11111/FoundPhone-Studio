@@ -153,7 +153,18 @@ export function MymyKakao(p: SkinProps) {
                 </div>
               );
             })}
-            {!messages.length && <Blank />}
+            {!p.creator &&
+              p.choices?.map((choice) => (
+                <div className="kzm kzmy first kz-choice" key={choice.target}>
+                  <button
+                    className="kzbub"
+                    onClick={() => p.onChoose?.(choice.target)}
+                  >
+                    {choice.label}
+                  </button>
+                </div>
+              ))}
+            {!messages.length && !p.choices?.length && <Blank />}
           </div>
           <form
             className="kzinp"
