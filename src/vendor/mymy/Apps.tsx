@@ -184,7 +184,7 @@ export function MymyKakao(p: SkinProps) {
                       p.onChoose?.(choice.target);
                     }}
                   >
-                    {index === 0 ? "回复一" : "回复二"}
+                    {choice.label}
                   </button>
                 ))}
               </div>
