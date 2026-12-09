@@ -202,9 +202,15 @@ function PhoneRuntime({
       .get(work.id)
       .then((saved) => {
         if (!active) return;
-        if (saved && saved.state.revision === work.updatedAt)
+        if (
+          work.id === "park-sunghoon-kkt-story" ||
+          work.title === "朴成训的早安"
+        ) {
+          // This interactive chat is intentionally replayed from its pre-choice state on refresh.
+          setOwn(dispatch(work, initialRuntime(work), "start"));
+        } else if (saved && saved.state.revision === work.updatedAt) {
           setOwn(saved.state);
-        else {
+        } else {
           setOwn(dispatch(work, initialRuntime(work), "start"));
           if (saved) setLoadError("作品已更新，已开始新的进度。");
         }
