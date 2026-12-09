@@ -173,49 +173,52 @@ export function MymyKakao(p: SkinProps) {
               }
             }}
           >
-            <button
-              type="button"
-              aria-label="添加聊天内容"
-              onClick={() => (p.creator ? p.onAdd() : setMenu(!menu))}
-            >
-              <Plus size={21} />
-            </button>
-            <input
-              aria-label="KKT消息"
-              placeholder="输入消息"
-              value={draft}
-              maxLength={2000}
-              readOnly={!p.creator && !!p.choices?.length}
-              onClick={() => {
-                if (!p.creator && p.choices?.length) setShowReplyPicker(true);
-              }}
-              onChange={(e) => setDraft(e.target.value)}
-            />
-            <Smile size={22} />
-            <button
-              className={draft.trim() ? "go" : ""}
-              aria-label="发送KKT消息"
-              disabled={!draft.trim()}
-            >
-              ↑
-            </button>
-          </form>
-          {showReplyPicker && !p.creator && !!p.choices?.length && (
-            <div className="kkt-reply-picker" role="group" aria-label="选择回复">
-              {p.choices.slice(0, 2).map((choice, index) => (
+            {showReplyPicker && !p.creator && !!p.choices?.length ? (
+              <div className="kkt-reply-picker" role="group" aria-label="选择回复">
+                {p.choices.slice(0, 2).map((choice, index) => (
+                  <button
+                    type="button"
+                    key={choice.target}
+                    onClick={() => {
+                      setShowReplyPicker(false);
+                      p.onChoose?.(choice.target);
+                    }}
+                  >
+                    {index === 0 ? "回复一" : "回复二"}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <>
                 <button
                   type="button"
-                  key={choice.target}
-                  onClick={() => {
-                    setShowReplyPicker(false);
-                    p.onChoose?.(choice.target);
-                  }}
+                  aria-label="添加聊天内容"
+                  onClick={() => (p.creator ? p.onAdd() : setMenu(!menu))}
                 >
-                  {index === 0 ? "回复一" : "回复二"}
+                  <Plus size={21} />
                 </button>
-              ))}
-            </div>
-          )}
+                <input
+                  aria-label="KKT消息"
+                  placeholder="输入消息"
+                  value={draft}
+                  maxLength={2000}
+                  readOnly={!p.creator && !!p.choices?.length}
+                  onClick={() => {
+                    if (!p.creator && p.choices?.length) setShowReplyPicker(true);
+                  }}
+                  onChange={(e) => setDraft(e.target.value)}
+                />
+                <Smile size={22} />
+                <button
+                  className={draft.trim() ? "go" : ""}
+                  aria-label="发送KKT消息"
+                  disabled={!draft.trim()}
+                >
+                  ↑
+                </button>
+              </>
+            )}
+          </form>
           {menu && (
             <div className="mymy-local-menu">
               <strong>{p.thread}</strong>
