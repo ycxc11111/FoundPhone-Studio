@@ -560,6 +560,8 @@ function PhoneRuntime({
                       onOpen={() => {
                         setPanel("");
                         if (locked) beginUnlock();
+                        else if (installedApps.some((a) => a.id === "kakao"))
+                          open("kakao");
                         else if (installedApps.some((a) => a.id === "messages"))
                           open("messages");
                       }}
