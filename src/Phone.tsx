@@ -976,6 +976,8 @@ function AppContent({
               onBack={onBack}
               thread={thread}
               onThread={setThread}
+              choices={app.id === "kakao" ? choices : []}
+              onChoose={onChoose}
             />
           </Suspense>
         </div>
