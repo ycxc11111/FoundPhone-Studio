@@ -3,7 +3,7 @@
   "id": "park-sunghoon-kkt-story",
   "title": "朴成训的早安",
   "description": "2026年12月10日早晨，与朴成训在 KakaoTalk 的聊天。",
-  "revision": 5,
+  "revision": 6,
   "phone": {
     "owner": "我",
     "date": "2026-12-10",
@@ -730,7 +730,7 @@
     },
     {
       "id": "reply-encouragement",
-      "label": "回复一：有你在我会坚持下来的！",
+      "label": "有你在我会坚持下来的！",
       "type": "action",
       "event": "",
       "target": "",
@@ -794,7 +794,7 @@
     },
     {
       "id": "reply-lunch",
-      "label": "回复二：这样的话可以一起吃午饭么",
+      "label": "这样的话可以一起吃午饭么",
       "type": "action",
       "event": "",
       "target": "",
