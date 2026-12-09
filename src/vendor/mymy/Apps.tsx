@@ -175,7 +175,7 @@ export function MymyKakao(p: SkinProps) {
           >
             {showReplyPicker && !p.creator && !!p.choices?.length ? (
               <div className="kkt-reply-picker" role="group" aria-label="选择回复">
-                {p.choices.slice(0, 2).map((choice, index) => (
+                {p.choices.slice(0, 2).map((choice) => (
                   <button
                     type="button"
                     key={choice.target}
