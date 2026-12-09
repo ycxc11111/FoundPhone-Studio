@@ -3,7 +3,7 @@
   "id": "park-sunghoon-kkt-story",
   "title": "朴成训的早安",
   "description": "2026年12月10日早晨，与朴成训在 KakaoTalk 的聊天。",
-  "revision": 4,
+  "revision": 5,
   "phone": {
     "owner": "我",
     "date": "2026-12-10",
@@ -657,7 +657,7 @@
         {
           "type": "notification",
           "key": "kakao",
-          "value": "朴成训：이염早起好辛苦哦ＴＴ"
+          "value": "KakaoTalk: 朴成训：이염早起好辛苦哦ＴＴ"
         }
       ],
       "next": [
@@ -701,7 +701,7 @@
         {
           "type": "notification",
           "key": "kakao",
-          "value": "朴成训：但是拜托坚持一下吧我会一直陪着你的"
+          "value": "KakaoTalk: 朴成训：但是拜托坚持一下吧我会一直陪着你的"
         }
       ],
       "next": [
@@ -763,11 +763,6 @@
           "type": "unlock",
           "key": "sunghoon-reply-1",
           "value": true
-        },
-        {
-          "type": "notification",
-          "key": "kakao",
-          "value": "朴成训：如果能给你带来动力我就真的很满足了🍀"
         }
       ],
       "next": [
@@ -832,11 +827,6 @@
           "type": "unlock",
           "key": "sunghoon-reply-2",
           "value": true
-        },
-        {
-          "type": "notification",
-          "key": "kakao",
-          "value": "朴成训：是你邀请我的话，无论如何都会陪你的"
         }
       ],
       "next": [
