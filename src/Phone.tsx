@@ -452,6 +452,8 @@ function PhoneRuntime({
                   ]}
                   creator={creator}
                   state={s}
+                  choices={app === "kakao" ? s.choices : []}
+                  onChoose={(id) => update(choose(work, runtimeRef.current, id))}
                   onRead={(id) => event("read", id)}
                   onEdit={(item) => onEdit?.(app, item)}
                   onAdd={() => onAdd?.(app)}
@@ -575,37 +577,6 @@ function PhoneRuntime({
               ) : (
                 <h2>手电筒已打开</h2>
               )}
-            </div>
-          )}
-          {!creator && s.choices.length > 0 && !locked && (
-            <div className="story-overlay">
-              <span className="eyebrow">故事来到一个岔路口</span>
-              <h3>你会如何选择？</h3>
-              {s.choices.map((c) => (
-                <button
-                  key={c.target}
-                  onClick={() => update(choose(work, s, c.target))}
-                >
-                  {c.label}
-                  <ArrowUp size={15} />
-                </button>
-              ))}
-            </div>
-          )}
-          {!creator && s.endings.length > 0 && !locked && (
-            <div className="story-overlay ending">
-              <span className="eyebrow">ENDING · {s.endings.length}</span>
-              <h2>故事在这里停泊。</h2>
-              <p>{s.endings[s.endings.length - 1]}</p>
-              <button
-                onClick={() => {
-                  update(dispatch(work, initialRuntime(work), "start"));
-                  setApp("");
-                  setLocked(true);
-                }}
-              >
-                重新开始
-              </button>
             </div>
           )}
           {!creator && s.incomingCall && (
@@ -860,6 +831,8 @@ function AppContent({
   items,
   creator,
   state,
+  choices,
+  onChoose,
   onRead,
   onEdit,
   onAdd,
@@ -873,6 +846,8 @@ function AppContent({
   items: Item[];
   creator: boolean;
   state: Runtime;
+  choices: { label: string; target: string }[];
+  onChoose: (id: string) => void;
   onRead: (id: string) => void;
   onEdit: (item: Item) => void;
   onAdd: () => void;
@@ -1106,13 +1081,26 @@ function AppContent({
                 </span>
               </button>
             ))}
+          {!creator && app.id === "kakao" && choices.length > 0 && (
+            <div className="kakao-choice-messages" aria-label="选择回复">
+              {choices.map((choice) => (
+                <button
+                  key={choice.target}
+                  className="message-row outgoing kakao-choice-message"
+                  onClick={() => onChoose(choice.target)}
+                >
+                  <span className="bubble">{choice.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
           {creator ? (
             <button className="chat-compose" onClick={onAdd}>
               ＋ 添加一条消息
             </button>
           ) : (
             <div className="chat-compose muted">
-              根据剧情推进，互动回复将在这里出现。
+              {choices.length ? "点击上方消息发送回复。" : "根据剧情推进，互动回复将在这里出现。"}
             </div>
           )}
         </div>
